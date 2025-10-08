@@ -1,0 +1,194 @@
+/* public/loader.css */
+
+/* NOUVEAU : Cacher le logo du header uniquement sur la page d'accueil par défaut */
+.is-home-page #header-logo {
+    opacity: 0;
+}
+
+/* public/loader.css */
+
+/* --- STYLE GLOBAL & NOUVELLE NAVBAR --- */
+body { 
+    background-color: #1a1a1a; /* Fond sombre unifié pour tout le site */
+    color: #f0f0f0;
+    transition: background-color 1.5s cubic-bezier(0.25, 1, 0.5, 1), color 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Thème clair après le chargement */
+body.site-loaded {
+    background-color: #ffffff; /* Fond blanc */
+    color: #333333; /* Texte sombre */
+}
+
+/* Classe pour bloquer le scroll quand le preloader est actif */
+body.preloader-active {
+    overflow: hidden;
+}
+
+/* --- ÉCRAN DE CHARGEMENT --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a; /* Fond sombre, à ajuster selon votre charte graphique */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001; /* Au-dessus du contenu, mais en dessous du header */
+    /* Transition sur le fond pour un fondu parfait vers le site */
+    transition: background-color 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Logo sur l'écran de chargement */
+#preloader-logo {
+    width: 4cm;
+    height: 3cm;
+    /* Indique au navigateur d'optimiser les animations de transformation */
+    will-change: transform, filter;
+    /* NOUVEAU : Le logo est en niveaux de gris au début */
+    filter: brightness(0) invert(0.7); /* Même effet que le logo du footer */
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), filter 1.5s cubic-bezier(0.25, 1, 0.5, 1); /* Transition douce pour la transformation et le filtre */
+}
+
+/* NOUVEAU : Quand le site est chargé, le logo retrouve ses couleurs */
+.site-loaded #preloader-logo {
+    filter: none;
+}
+
+/* Bouton pour entrer sur le site */
+#enter-button {
+    position: relative; /* Nécessaire pour l'animation de survol */
+    overflow: hidden; /* Cache le cercle qui dépasse */
+    margin-top: 20px;
+    padding: 15px 30px; /* Même taille que le bouton .home-cta-button */
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #c5a47e; /* Couleur du bouton, à ajuster */
+    color: white;
+    border: none; /* Pas de bordure */
+    border-radius: 30px; /* Mêmes coins arrondis */
+    opacity: 0; /* Caché par défaut, apparaîtra en fondu */
+    transition: opacity 0.5s ease-in, color 0.4s ease-in-out;
+    z-index: 1;
+}
+
+/* Pseudo-élément pour l'animation de cercle */
+#enter-button::before {
+    content: '';
+    position: absolute;
+    top: 100%; /* On positionne le cercle en bas, juste à l'extérieur du bouton */
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: white;
+    border-radius: 50%;
+    transform: translate(-50%, 0); /* On ne le déplace que sur l'axe X */
+    transition: width 0.4s ease-in-out, height 0.4s ease-in-out, top 0.4s ease-in-out;
+    z-index: -1;
+}
+
+#enter-button:hover {
+    color: #1a1a1a; /* Le texte devient sombre pour contraster avec le fond blanc */
+}
+
+#enter-button:hover::before {
+    top: 50%; /* On le fait remonter au centre */
+    transform: translate(-50%, -50%); /* On le recentre parfaitement */
+    width: 250%; /* Assez grand pour couvrir tout le bouton */
+    height: 250%;
+}
+
+/* Classe pour afficher le bouton */
+#enter-button.visible {
+    opacity: 1;
+}
+
+/* Classe pour faire disparaître le fond du preloader en fondu */
+.preloader-fade-out {
+    background-color: transparent !important;
+}
+
+
+/* --- CONTENU PRINCIPAL --- */
+
+/* La première section qui recevra le logo en fond */
+#home {
+    /* On s'assure qu'elle prend toute la hauteur de l'écran */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: none; /* Le fond sera appliqué par JavaScript */
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in; /* Pour une apparition douce du fond */
+    position: relative; /* Nécessaire pour positionner le logo en arrière-plan */
+    overflow: hidden; /* Empêche le logo de déborder pendant l'animation */
+}
+
+/* Style pour le nouveau bouton dans la section #home */
+.home-cta-button {
+    position: absolute; /* On le sort du flux normal */
+    bottom: 70px; /* On le positionne à 50px du bas */
+    left: 50%;
+    overflow: hidden;
+    transform: translateX(-50%); /* On le centre parfaitement horizontalement */
+    padding: 15px 30px;
+    background-color: #c5a47e; /* Couleur accent */
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 30px; /* Le border-radius que vous vouliez */
+    transition: color 0.4s ease-in-out; /* Transition pour la couleur du texte */
+    z-index: 1;
+}
+
+/* Pseudo-élément pour l'animation de cercle sur le bouton #home */
+.home-cta-button::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: white;
+    border-radius: 50%;
+    transform: translate(-50%, 0);
+    transition: width 0.4s ease-in-out, height 0.4s ease-in-out, top 0.4s ease-in-out;
+    z-index: -1;
+}
+.home-cta-button:hover {
+    color: #1a1a1a; /* Le texte devient sombre */
+}
+.home-cta-button:hover::before {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 250%;
+    height: 250%;
+}
+
+/* Contenu textuel de la section d'accueil */
+#home > * {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+#home.content-visible > * {
+    opacity: 1;
+}
+/* Conteneur principal du site, caché par défaut */
+#main-content {
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+/* Classe pour faire apparaître le contenu du site */
+#main-content.visible {
+    opacity: 1;
+}

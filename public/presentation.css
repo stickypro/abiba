@@ -1,0 +1,267 @@
+/* public/presentation.css */
+
+/* On s'assure que le corps et le html prennent toute la hauteur */
+html, body {
+    height: 100%;
+    overflow: hidden; /* Empêche le scroll sur la page de présentation */
+}
+
+.presentation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+.presentation-wrapper {
+    position: relative;
+    height: 100%;
+}
+
+.presentation-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+}
+
+.presentation-slide.is-active {
+    opacity: 1;
+    z-index: 1; /* S'assure que la slide active est au-dessus */
+}
+
+/* Styles pour les titres et textes animés */
+.slide-title .char, .slide-subtitle, .slide-cta, .welcome-logo, .ranking-item, .appointments-list li {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out 0.5s, transform 0.8s ease-out 0.5s;
+}
+
+.presentation-slide.is-active .slide-title .char {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.presentation-slide.is-active .slide-subtitle,
+.presentation-slide.is-active .slide-cta,
+.presentation-slide.is-active .welcome-logo,
+.presentation-slide.is-active .ranking-item,
+.presentation-slide.is-active .appointments-list li {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-subtitle { transition-delay: 0.7s; }
+.slide-cta { transition-delay: 0.9s; }
+
+.slide-title {
+    font-size: clamp(2.5rem, 8vw, 5rem); /* Taille de police responsive */
+    margin: 0;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+}
+
+.slide-subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    margin: 1rem 0 2rem 0;
+    font-weight: 300;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.slide-title .char {
+    display: inline-block; /* Permet la transformation */
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.slide-cta {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #c5a47e;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.slide-cta:hover {
+    background-color: #ad8a61;
+    transform: scale(1.05);
+}
+
+/* Slide de bienvenue */
+.welcome-slide .welcome-logo {
+    max-width: 300px;
+    width: 60%;
+    margin-top: 1rem;
+    transition-delay: 0.7s;
+}
+
+/* Slides des barbiers */
+.barber-slide .slide-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center 25%; /* Ajusté : Centre horizontalement, 25% depuis le haut */
+    z-index: 0;
+    transform: scale(1.1);
+    transition: transform 8s ease-out;
+}
+
+.barber-slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4); /* Assombrir l'image pour la lisibilité */
+    z-index: 1;
+}
+
+.presentation-slide.is-active .slide-background {
+    transform: scale(1); /* Effet Ken Burns (zoom out lent) */
+}
+
+/* Slide de réservation */
+.reservation-slide {
+    background-color: #222;
+}
+
+/* NOUVEAU : Slide Classement */
+.ranking-slide {
+    background: linear-gradient(135deg, #232526, #414345);
+}
+.ranking-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0 0;
+    width: 100%;
+    max-width: 500px;
+}
+.ranking-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    padding: 10px 15px;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    transition-delay: calc(0.5s + var(--i) * 0.15s); /* Animation en cascade */
+}
+.rank-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #c5a47e;
+    margin-right: 15px;
+    min-width: 40px;
+    text-align: right;
+}
+.rank-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 2px solid #c5a47e;
+}
+.rank-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    flex-grow: 1;
+}
+.rank-xp {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #c5a47e;
+}
+
+/* NOUVEAU : Slide Rendez-vous */
+.appointments-slide {
+    background: linear-gradient(135deg, #1c2833, #283747);
+}
+.appointments-table-container {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 2rem;
+}
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.appointment-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.appointment-row:last-child {
+    border-bottom: none;
+}
+.appointments-table td {
+    padding: 1.2rem 0.5rem;
+    vertical-align: middle;
+}
+.appointment-date {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #c5a47e;
+    text-align: center;
+}
+.appointment-time {
+    font-size: 1.5rem;
+    text-align: center;
+}
+.appointment-client {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+.appointment-barber {
+    font-size: 1rem;
+    opacity: 0.7;
+    text-align: right;
+}
+.no-appointments {
+    text-align: center;
+    font-style: italic;
+    padding: 0;
+}
+
+/* Indicateurs de progression (dots) */
+.presentation-dots {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.dot-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot-indicator.is-active {
+    background-color: white;
+}
